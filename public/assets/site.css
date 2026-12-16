@@ -1,7 +1,7 @@
 
 /* ========================================
    Hanuman Chalisa Daily
-   Version 1.1
+   Version 1.2.0
    ======================================== */
 
 
@@ -10,7 +10,6 @@
    ======================================== */
 
 :root {
-
     color-scheme: dark;
 
     --gold: #e8b76b;
@@ -27,7 +26,6 @@
         "Kohinoor Devanagari",
         "Mangal",
         serif;
-
 }
 
 * {
@@ -48,7 +46,6 @@ html {
    ======================================== */
 
 body {
-
     margin: 0;
     min-height: 100vh;
 
@@ -72,7 +69,6 @@ body {
         serif;
 
     line-height: 1.65;
-
 }
 
 
@@ -81,11 +77,8 @@ body {
    ======================================== */
 
 header {
-
     text-align: center;
-
     padding: 1.4rem 1rem 1.8rem;
-
 }
 
 header p {
@@ -93,32 +86,23 @@ header p {
 }
 
 h1 {
-
     font-size: clamp(2rem, 4.4vw, 3.8rem);
     line-height: 1.15;
-
     margin: 0.4rem 0;
-
     color: #ffe1a4;
-
 }
 
 .mantra,
 footer {
-
     color: var(--gold);
-
     font-size: 1.2rem;
-
 }
 
 .mantra,
 figcaption[lang="hi"],
 footer p[lang="hi"],
 .closing[lang="hi"] {
-
     font-family: var(--devanagari-font);
-
 }
 
 
@@ -127,7 +111,6 @@ footer p[lang="hi"],
    ======================================== */
 
 main {
-
     width: 100%;
     max-width: 1600px;
 
@@ -142,9 +125,7 @@ main {
         minmax(240px, 1fr);
 
     gap: 1.25rem;
-
     align-items: start;
-
 }
 
 main > * {
@@ -157,18 +138,15 @@ main > * {
    ======================================== */
 
 .portrait {
-
     margin: 0;
 
     position: sticky;
     top: 1rem;
 
     text-align: center;
-
 }
 
 .portrait img {
-
     width: 100%;
     height: auto;
 
@@ -184,15 +162,11 @@ main > * {
     filter: drop-shadow(
         0 12px 24px #14070366
     );
-
 }
 
 figcaption {
-
     color: var(--gold);
-
     padding: 0.5rem;
-
 }
 
 
@@ -201,9 +175,7 @@ figcaption {
    ======================================== */
 
 .reader {
-
     color-scheme: light;
-
     color: var(--ink);
 
     background: radial-gradient(
@@ -220,26 +192,20 @@ figcaption {
     text-align: center;
 
     box-shadow: 0 12px 40px #17080566;
-
 }
 
 .reader h2 {
-
     font-size: clamp(1.5rem, 3vw, 2.1rem);
-
     line-height: 1.35;
 
     margin: 0.5rem 0;
 
     color: var(--maroon);
-
 }
 
 .subtitle,
 .note {
-
     font-size: 0.9rem;
-
 }
 
 
@@ -248,11 +214,9 @@ figcaption {
    ======================================== */
 
 button {
-
     font: inherit;
 
     color: var(--ink);
-
     background: #fff3d8;
 
     border: 1px solid var(--border-gold);
@@ -268,37 +232,29 @@ button {
         background 150ms ease,
         color 150ms ease,
         box-shadow 150ms ease;
-
 }
 
 button:hover:not(:disabled) {
-
     background: #f4d8a4;
-
 }
 
-button:focus-visible {
-
+button:focus-visible,
+.language-switch a:focus-visible {
     outline: 3px solid #9d341c;
     outline-offset: 2px;
-
 }
 
 button:disabled {
-
     opacity: 0.45;
-
     cursor: not-allowed;
-
 }
 
 
 /* ========================================
-   Language selection
+   Language navigation
    ======================================== */
 
 .language-switch {
-
     display: flex;
 
     justify-content: center;
@@ -317,10 +273,13 @@ button:disabled {
 
     border: 1px solid var(--border-gold);
     border-radius: 0.65rem;
-
 }
 
-.language-switch button {
+.language-switch a {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
 
     min-width: 110px;
     min-height: 44px;
@@ -337,10 +296,15 @@ button:disabled {
     font-size: 1rem;
     font-weight: 600;
 
+    text-decoration: none;
+
+    transition:
+        background 150ms ease,
+        color 150ms ease,
+        box-shadow 150ms ease;
 }
 
-.language-switch button[aria-pressed="true"] {
-
+.language-switch a[aria-current="page"] {
     background: var(--maroon);
 
     color: #fff0d5;
@@ -348,13 +312,21 @@ button:disabled {
     border-color: var(--maroon);
 
     box-shadow: 0 2px 5px #40201422;
-
 }
 
-.language-switch button[aria-pressed="false"]:hover {
-
+.language-switch a:not([aria-current="page"]):hover {
     background: #fff3d8;
+}
 
+.language-switch a[lang="en"] {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+}
+
+.language-switch a[lang="hi"] {
+    font-family: var(--devanagari-font);
 }
 
 
@@ -363,7 +335,6 @@ button:disabled {
    ======================================== */
 
 .controls {
-
     display: flex;
 
     justify-content: center;
@@ -383,7 +354,75 @@ button:disabled {
     border-radius: 0.5rem;
 
     z-index: 2;
+}
 
+
+/* ========================================
+   Grouped font size controls
+   ======================================== */
+
+.font-controls {
+    display: inline-flex;
+
+    align-items: stretch;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border-gold);
+    border-radius: 0.4rem;
+
+    background: #fff3d8;
+}
+
+.font-controls button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 0.3rem 0.6rem;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+.font-controls button:first-child {
+    border-radius: 0.35rem 0 0 0.35rem;
+}
+
+.font-controls button:last-child {
+    border-radius: 0 0.35rem 0.35rem 0;
+}
+
+.font-controls button + button {
+    border-left: 1px solid var(--border-gold);
+}
+
+.font-controls #reset {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.font-controls button:hover:not(:disabled) {
+    background: #f4d8a4;
+}
+
+.font-controls button:focus-visible {
+    position: relative;
+    z-index: 1;
 }
 
 
@@ -392,20 +431,16 @@ button:disabled {
    ======================================== */
 
 #share {
-
     display: inline-flex;
 
     align-items: center;
     justify-content: center;
 
     gap: 0.4rem;
-
 }
 
 #share svg {
-
     flex-shrink: 0;
-
 }
 
 
@@ -414,29 +449,22 @@ button:disabled {
    ======================================== */
 
 .sacred {
-
     font-size: var(--verse);
-
     line-height: 1.65;
 
     overflow-wrap: break-word;
-
 }
 
 .sacred h3 {
-
     color: #9a2b18;
 
     font-size: 1.35em;
 
     margin: 1.6rem 0 0.8rem;
-
 }
 
 .sacred p {
-
     margin: 0 0 1.4rem;
-
 }
 
 
@@ -445,27 +473,22 @@ button:disabled {
    ======================================== */
 
 .sacred ol {
-
     padding: 0;
 
     list-style: none;
 
     counter-reset: verse;
-
 }
 
 .sacred li {
-
     counter-increment: verse;
 
     position: relative;
 
     padding: 0 1.5rem;
-
 }
 
 .sacred li::before {
-
     content: counter(verse);
 
     position: absolute;
@@ -476,7 +499,6 @@ button:disabled {
     font-size: 0.65em;
 
     color: #9a2b18;
-
 }
 
 
@@ -484,42 +506,61 @@ button:disabled {
    Hindi / Devanagari typography
    ======================================== */
 
+html[lang="hi"] body {
+    font-family: var(--devanagari-font);
+
+    line-height: 1.85;
+}
+
+html[lang="hi"] h1 {
+    line-height: 1.4;
+}
+
+html[lang="hi"] .reader h2 {
+    line-height: 1.5;
+}
+
+html[lang="hi"] aside h2 {
+    line-height: 1.6;
+}
+
+html[lang="hi"] aside p {
+    line-height: 1.85;
+}
+
+html[lang="hi"] button {
+    line-height: 1.5;
+}
+
+html[lang="hi"] .font-controls button {
+    line-height: 1;
+}
+
 .sacred-hindi,
-.language-switch button[lang="hi"],
 .reader h2[lang="hi"],
 .reader .subtitle[lang="hi"],
 .reader button[lang="hi"] {
-
     font-family: var(--devanagari-font);
-
 }
 
 .sacred-hindi {
-
     font-size: var(--verse);
 
     line-height: 1.9;
-
 }
 
 .sacred-hindi p {
-
     margin-bottom: 1.5rem;
-
 }
 
 .sacred-hindi h3 {
-
     line-height: 1.5;
 
     font-weight: 700;
-
 }
 
 .sacred-hindi li::before {
-
     font-family: Georgia, serif;
-
 }
 
 
@@ -528,15 +569,11 @@ button:disabled {
    ======================================== */
 
 .closing {
-
     color: #9a2b18;
-
 }
 
 #top {
-
     margin-top: 0.5rem;
-
 }
 
 
@@ -545,7 +582,6 @@ button:disabled {
    ======================================== */
 
 aside section {
-
     background: #40170fe8;
 
     border: 1px solid #c58c43;
@@ -554,11 +590,9 @@ aside section {
     padding: 1.2rem;
 
     margin-bottom: 1rem;
-
 }
 
 aside h2 {
-
     color: #ffdb96;
 
     font-size: 1.25rem;
@@ -566,13 +600,28 @@ aside h2 {
     line-height: 1.35;
 
     margin: 0 0 0.8rem;
-
 }
 
 aside p {
-
     margin: 0.5rem 0;
+}
 
+aside a {
+    color: #ffdb96;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    overflow-wrap: break-word;
+}
+
+aside a:hover {
+    color: #fff0d5;
+}
+
+aside a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
 }
 
 
@@ -581,17 +630,13 @@ aside p {
    ======================================== */
 
 dt {
-
     color: var(--gold);
 
     font-weight: bold;
-
 }
 
 dd {
-
     margin: 0 0 0.7rem;
-
 }
 
 
@@ -600,17 +645,13 @@ dd {
    ======================================== */
 
 footer {
-
     text-align: center;
 
     padding: 2rem;
-
 }
 
 footer p {
-
     margin: 0.5rem 0;
-
 }
 
 
@@ -619,7 +660,6 @@ footer p {
    ======================================== */
 
 .visually-hidden {
-
     position: absolute;
 
     width: 1px;
@@ -635,7 +675,6 @@ footer p {
     white-space: nowrap;
 
     border: 0;
-
 }
 
 
@@ -644,7 +683,6 @@ footer p {
    ======================================== */
 
 .reader:fullscreen {
-
     width: 100%;
     height: 100%;
 
@@ -655,13 +693,10 @@ footer p {
     padding:
         1rem
         max(1rem, calc((100vw - 680px) / 2));
-
 }
 
 .reader:fullscreen .controls {
-
     top: 0;
-
 }
 
 
@@ -672,15 +707,12 @@ footer p {
 @media (max-width: 1000px) {
 
     main {
-
         grid-template-columns:
             minmax(150px, 1fr)
             minmax(320px, 2fr);
-
     }
 
     aside {
-
         grid-column: 1 / -1;
 
         display: grid;
@@ -689,13 +721,10 @@ footer p {
             repeat(2, minmax(0, 1fr));
 
         gap: 1rem;
-
     }
 
     aside section {
-
         margin-bottom: 0;
-
     }
 
 }
@@ -708,7 +737,6 @@ footer p {
 @media (max-width: 650px) {
 
     main {
-
         display: flex;
 
         flex-direction: column;
@@ -716,110 +744,87 @@ footer p {
         padding: 0 0.75rem;
 
         gap: 1rem;
-
     }
 
     header {
-
         padding: 1rem;
-
     }
 
     h1 {
-
         font-size: clamp(1.8rem, 7vw, 2.5rem);
-
     }
 
     .portrait {
-
         position: static;
 
         width: 100%;
-
     }
 
     .portrait img {
-
         max-height: 46vh;
 
         width: auto;
         max-width: 100%;
 
         margin: auto;
-
     }
 
     .reader {
-
         width: 100%;
 
         padding: 1rem 0.75rem;
-
     }
 
     .reader h2 {
-
         font-size: 1.5rem;
-
     }
 
     .language-switch {
-
         margin-bottom: 0.75rem;
-
     }
 
-    .language-switch button {
-
+    .language-switch a {
         min-width: 95px;
-
     }
 
     .controls {
-
         gap: 0.25rem;
 
         padding: 0.4rem;
-
     }
 
     button {
-
         padding: 0.3rem 0.6rem;
+    }
 
+    .font-controls button {
+        padding: 0.3rem 0.4rem;
     }
 
     .sacred li {
-
         padding: 0 1rem;
-
     }
 
     .sacred-hindi {
-
         line-height: 1.85;
-
     }
 
     aside {
-
         display: block;
 
         width: 100%;
-
     }
 
     aside section {
-
         margin-bottom: 1rem;
-
     }
 
     footer {
-
         padding: 1.5rem 1rem;
+    }
 
+    .reader:fullscreen {
+        padding: 1rem 0.75rem;
     }
 
 }
@@ -832,27 +837,23 @@ footer p {
 @media (max-width: 360px) {
 
     main {
-
         padding: 0 0.5rem;
-
     }
 
     .reader {
-
         padding: 0.75rem 0.5rem;
-
     }
 
-    .language-switch button {
-
+    .language-switch a {
         min-width: 85px;
-
     }
 
     .controls button {
-
         font-size: 0.85rem;
+    }
 
+    .font-controls button {
+        font-size: 1rem;
     }
 
 }
@@ -864,10 +865,9 @@ footer p {
 
 @media (prefers-reduced-motion: reduce) {
 
-    button {
-
+    button,
+    .language-switch a {
         transition: none;
-
     }
 
 }

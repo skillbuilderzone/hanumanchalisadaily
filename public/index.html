@@ -8,10 +8,10 @@
 
     <!-- Primary SEO -->
 
-    <title>Hanuman Chalisa in English and Hindi | Hanuman Chalisa Daily</title>
+    <title>Hanuman Chalisa in English | Hanuman Chalisa Daily</title>
 
     <meta name="description"
-          content="Read the complete Shri Hanuman Chalisa in English transliteration and Hindi (श्री हनुमान चालीसा), including all 40 Chaupais and Dohas by Goswami Tulsidas Ji. A free daily devotional reading experience.">
+          content="Read the complete Shri Hanuman Chalisa in English transliteration, including all 40 Chaupais and Dohas by Goswami Tulsidas Ji. Free daily devotional reading.">
 
     <meta name="robots"
           content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -23,8 +23,12 @@
     <link rel="canonical"
           href="https://hanumanchalisadaily.app/">
 
+    <link rel="alternate" hreflang="en" href="https://hanumanchalisadaily.app/">
+    <link rel="alternate" hreflang="hi" href="https://hanumanchalisadaily.app/hindi/">
+    <link rel="alternate" hreflang="x-default" href="https://hanumanchalisadaily.app/">
+
     <link rel="icon"
-          href="assets/favicon.svg"
+          href="/assets/favicon.svg"
           type="image/svg+xml">
 
     <!-- Open Graph -->
@@ -33,10 +37,10 @@
     <meta property="og:site_name" content="Hanuman Chalisa Daily">
 
     <meta property="og:title"
-          content="Hanuman Chalisa in English and Hindi">
+          content="Hanuman Chalisa in English">
 
     <meta property="og:description"
-          content="Read the complete Shri Hanuman Chalisa in English and Hindi. A sacred moment of devotion to Shri Hanuman Ji, every day.">
+          content="Read the complete Shri Hanuman Chalisa in English transliteration. A sacred moment of devotion to Shri Hanuman Ji, every day.">
 
     <meta property="og:url"
           content="https://hanumanchalisadaily.app/">
@@ -59,10 +63,10 @@
     <meta name="twitter:card" content="summary">
 
     <meta name="twitter:title"
-          content="Hanuman Chalisa in English and Hindi">
+          content="Hanuman Chalisa in English">
 
     <meta name="twitter:description"
-          content="Read all 40 Chaupais and Dohas of Shri Hanuman Chalisa in English transliteration and Hindi.">
+          content="Read all 40 Chaupais and Dohas of Shri Hanuman Chalisa in English transliteration.">
 
     <meta name="twitter:image"
           content="https://hanumanchalisadaily.app/assets/hanuman.webp">
@@ -74,12 +78,12 @@
 
     <link rel="preload"
           as="image"
-          href="assets/hanuman.webp"
+          href="/assets/hanuman.webp"
           type="image/webp">
 
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css?v=1.2.0">
 
-    <script defer src="assets/app.js"></script>
+    <script defer src="/assets/app.js?v=1.2.0"></script>
 
     <!-- Structured data -->
 
@@ -100,7 +104,7 @@
                 "@type": "WebPage",
                 "@id": "https://hanumanchalisadaily.app/#webpage",
                 "url": "https://hanumanchalisadaily.app/",
-                "name": "Hanuman Chalisa in English and Hindi",
+                "name": "Hanuman Chalisa in English",
                 "description": "Read the complete Hanuman Chalisa with all 40 Chaupais, opening and closing Dohas, and information about its Hindu religious significance.",
                 "isPartOf": {
                     "@id": "https://hanumanchalisadaily.app/#website"
@@ -112,7 +116,7 @@
                     "@type": "ImageObject",
                     "url": "https://hanumanchalisadaily.app/assets/hanuman.webp"
                 },
-                "inLanguage": ["en", "hi", "awa-Latn", "awa-Deva"],
+                "inLanguage": ["en", "awa-Latn"],
                 "isAccessibleForFree": true
             },
             {
@@ -177,7 +181,7 @@
 
         <figure class="portrait">
 
-            <img src="assets/hanuman.webp"
+            <img src="/assets/hanuman.webp"
                  alt="Shri Hanuman Ji seated with folded hands in devotion to Shri Rama, wearing a golden crown and saffron garments."
                  width="410"
                  height="970"
@@ -198,24 +202,10 @@
 
             <!-- Language selection -->
 
-            <div class="language-switch"
-                 role="group"
-                 aria-label="Reading language">
-
-                <button id="lang-en"
-                        type="button"
-                        aria-pressed="true">
-                    English
-                </button>
-
-                <button id="lang-hi"
-                        type="button"
-                        lang="hi"
-                        aria-pressed="false">
-                    हिन्दी
-                </button>
-
-            </div>
+            <nav class="language-switch" aria-label="Reading language">
+                <a href="/" lang="en" aria-current="page">English</a>
+                <a href="/hindi/" lang="hi">हिन्दी</a>
+            </nav>
 
             <!-- Reading controls -->
 
@@ -223,23 +213,23 @@
                  role="group"
                  aria-label="Reading controls">
 
-                <button id="smaller"
-                        type="button"
-                        aria-label="Decrease text size">
-                    A−
-                </button>
-
-                <button id="reset"
-                        type="button"
-                        aria-label="Reset text size">
-                    A
-                </button>
-
-                <button id="larger"
-                        type="button"
-                        aria-label="Increase text size">
-                    A+
-                </button>
+                <div class="font-controls" role="group" aria-label="Text size">
+                    <button id="smaller"
+                            type="button"
+                            aria-label="Decrease text size">
+                        −
+                    </button>
+                    <button id="reset"
+                            type="button"
+                            aria-label="Reset text size">
+                        Aa
+                    </button>
+                    <button id="larger"
+                            type="button"
+                            aria-label="Increase text size">
+                        +
+                    </button>
+                </div>
 
                 <button id="full"
                         type="button"
@@ -285,25 +275,7 @@
             </p>
 
             <noscript>
-
-                <p class="note">
-                    Enable JavaScript to switch reading languages
-                    and use the reading controls.
-                    Both versions are available below.
-                </p>
-
-                <style>
-                    .language-switch,
-                    .controls,
-                    #top {
-                        display: none;
-                    }
-
-                    #chalisa-hi[hidden] {
-                        display: block !important;
-                    }
-                </style>
-
+                <style>.controls, #top { display: none; }</style>
             </noscript>
 
             <!-- =====================================
@@ -673,372 +645,6 @@
 
             </div>
 
-            <!-- =====================================
-                 HINDI / ORIGINAL DEVANAGARI
-                 ===================================== -->
-
-            <div class="sacred sacred-hindi"
-                 id="chalisa-hi"
-                 lang="awa-Deva"
-                 hidden>
-
-                <h3>॥ दोहा ॥</h3>
-
-                <p>
-                    श्रीगुरु चरन सरोज रज<br>
-                    निज मनु मुकुरु सुधारि।<br>
-                    बरनऊँ रघुबर बिमल जसु<br>
-                    जो दायकु फल चारि॥
-                </p>
-
-                <p>
-                    बुद्धिहीन तनु जानिके<br>
-                    सुमिरौं पवन कुमार।<br>
-                    बल बुधि बिद्या देहु मोहिं<br>
-                    हरहु कलेस बिकार॥
-                </p>
-
-                <h3>॥ चौपाई ॥</h3>
-
-                <ol>
-
-                    <!-- 1 -->
-                    <li>
-                        <p>
-                            जय हनुमान ज्ञान गुन सागर।<br>
-                            जय कपीस तिहुँ लोक उजागर॥
-                        </p>
-                    </li>
-
-                    <!-- 2 -->
-                    <li>
-                        <p>
-                            राम दूत अतुलित बल धामा।<br>
-                            अंजनि पुत्र पवनसुत नामा॥
-                        </p>
-                    </li>
-
-                    <!-- 3 -->
-                    <li>
-                        <p>
-                            महाबीर बिक्रम बजरंगी।<br>
-                            कुमति निवार सुमति के संगी॥
-                        </p>
-                    </li>
-
-                    <!-- 4 -->
-                    <li>
-                        <p>
-                            कंचन बरन बिराज सुबेसा।<br>
-                            कानन कुंडल कुंचित केसा॥
-                        </p>
-                    </li>
-
-                    <!-- 5 -->
-                    <li>
-                        <p>
-                            हाथ बज्र औ ध्वजा बिराजै।<br>
-                            काँधे मूँज जनेऊ साजै॥
-                        </p>
-                    </li>
-
-                    <!-- 6 -->
-                    <li>
-                        <p>
-                            शंकर सुवन केसरी नंदन।<br>
-                            तेज प्रताप महा जग वंदन॥
-                        </p>
-                    </li>
-
-                    <!-- 7 -->
-                    <li>
-                        <p>
-                            विद्यावान गुनी अति चातुर।<br>
-                            राम काज करिबे को आतुर॥
-                        </p>
-                    </li>
-
-                    <!-- 8 -->
-                    <li>
-                        <p>
-                            प्रभु चरित्र सुनिबे को रसिया।<br>
-                            राम लखन सीता मन बसिया॥
-                        </p>
-                    </li>
-
-                    <!-- 9 -->
-                    <li>
-                        <p>
-                            सूक्ष्म रूप धरि सियहिं दिखावा।<br>
-                            बिकट रूप धरि लंक जरावा॥
-                        </p>
-                    </li>
-
-                    <!-- 10 -->
-                    <li>
-                        <p>
-                            भीम रूप धरि असुर सँहारे।<br>
-                            रामचंद्र के काज सँवारे॥
-                        </p>
-                    </li>
-
-                    <!-- 11 -->
-                    <li>
-                        <p>
-                            लाय सजीवन लखन जियाए।<br>
-                            श्रीरघुबीर हरषि उर लाए॥
-                        </p>
-                    </li>
-
-                    <!-- 12 -->
-                    <li>
-                        <p>
-                            रघुपति कीन्ही बहुत बड़ाई।<br>
-                            तुम मम प्रिय भरतहि सम भाई॥
-                        </p>
-                    </li>
-
-                    <!-- 13 -->
-                    <li>
-                        <p>
-                            सहस बदन तुम्हरो जस गावै।<br>
-                            अस कहि श्रीपति कंठ लगावै॥
-                        </p>
-                    </li>
-
-                    <!-- 14 -->
-                    <li>
-                        <p>
-                            सनकादिक ब्रह्मादि मुनीसा।<br>
-                            नारद सारद सहित अहीसा॥
-                        </p>
-                    </li>
-
-                    <!-- 15 -->
-                    <li>
-                        <p>
-                            जम कुबेर दिगपाल जहाँ ते।<br>
-                            कबि कोबिद कहि सके कहाँ ते॥
-                        </p>
-                    </li>
-
-                    <!-- 16 -->
-                    <li>
-                        <p>
-                            तुम उपकार सुग्रीवहिं कीन्हा।<br>
-                            राम मिलाय राज पद दीन्हा॥
-                        </p>
-                    </li>
-
-                    <!-- 17 -->
-                    <li>
-                        <p>
-                            तुम्हरो मंत्र बिभीषन माना।<br>
-                            लंकेश्वर भए सब जग जाना॥
-                        </p>
-                    </li>
-
-                    <!-- 18 -->
-                    <li>
-                        <p>
-                            जुग सहस्र जोजन पर भानू।<br>
-                            लील्यो ताहि मधुर फल जानू॥
-                        </p>
-                    </li>
-
-                    <!-- 19 -->
-                    <li>
-                        <p>
-                            प्रभु मुद्रिका मेलि मुख माहीं।<br>
-                            जलधि लाँघि गये अचरज नाहीं॥
-                        </p>
-                    </li>
-
-                    <!-- 20 -->
-                    <li>
-                        <p>
-                            दुर्गम काज जगत के जेते।<br>
-                            सुगम अनुग्रह तुम्हरे तेते॥
-                        </p>
-                    </li>
-
-                    <!-- 21 -->
-                    <li>
-                        <p>
-                            राम दुआरे तुम रखवारे।<br>
-                            होत न आज्ञा बिनु पैसारे॥
-                        </p>
-                    </li>
-
-                    <!-- 22 -->
-                    <li>
-                        <p>
-                            सब सुख लहै तुम्हारी सरना।<br>
-                            तुम रक्षक काहू को डर ना॥
-                        </p>
-                    </li>
-
-                    <!-- 23 -->
-                    <li>
-                        <p>
-                            आपन तेज सम्हारो आपै।<br>
-                            तीनों लोक हाँक तें काँपै॥
-                        </p>
-                    </li>
-
-                    <!-- 24 -->
-                    <li>
-                        <p>
-                            भूत पिसाच निकट नहिं आवै।<br>
-                            महाबीर जब नाम सुनावै॥
-                        </p>
-                    </li>
-
-                    <!-- 25 -->
-                    <li>
-                        <p>
-                            नासै रोग हरै सब पीरा।<br>
-                            जपत निरंतर हनुमत बीरा॥
-                        </p>
-                    </li>
-
-                    <!-- 26 -->
-                    <li>
-                        <p>
-                            संकट तें हनुमान छुड़ावै।<br>
-                            मन क्रम बचन ध्यान जो लावै॥
-                        </p>
-                    </li>
-
-                    <!-- 27 -->
-                    <li>
-                        <p>
-                            सब पर राम तपस्वी राजा।<br>
-                            तिन के काज सकल तुम साजा॥
-                        </p>
-                    </li>
-
-                    <!-- 28 -->
-                    <li>
-                        <p>
-                            और मनोरथ जो कोई लावै।<br>
-                            सोइ अमित जीवन फल पावै॥
-                        </p>
-                    </li>
-
-                    <!-- 29 -->
-                    <li>
-                        <p>
-                            चारों जुग परताप तुम्हारा।<br>
-                            है परसिद्ध जगत उजियारा॥
-                        </p>
-                    </li>
-
-                    <!-- 30 -->
-                    <li>
-                        <p>
-                            साधु संत के तुम रखवारे।<br>
-                            असुर निकंदन राम दुलारे॥
-                        </p>
-                    </li>
-
-                    <!-- 31 -->
-                    <li>
-                        <p>
-                            अष्ट सिद्धि नौ निधि के दाता।<br>
-                            अस बर दीन जानकी माता॥
-                        </p>
-                    </li>
-
-                    <!-- 32 -->
-                    <li>
-                        <p>
-                            राम रसायन तुम्हरे पासा।<br>
-                            सदा रहो रघुपति के दासा॥
-                        </p>
-                    </li>
-
-                    <!-- 33 -->
-                    <li>
-                        <p>
-                            तुम्हरे भजन राम को पावै।<br>
-                            जनम जनम के दुख बिसरावै॥
-                        </p>
-                    </li>
-
-                    <!-- 34 -->
-                    <li>
-                        <p>
-                            अंत काल रघुबर पुर जाई।<br>
-                            जहाँ जन्म हरि भक्त कहाई॥
-                        </p>
-                    </li>
-
-                    <!-- 35 -->
-                    <li>
-                        <p>
-                            और देवता चित्त न धरई।<br>
-                            हनुमत सेइ सर्ब सुख करई॥
-                        </p>
-                    </li>
-
-                    <!-- 36 -->
-                    <li>
-                        <p>
-                            संकट कटै मिटै सब पीरा।<br>
-                            जो सुमिरै हनुमत बलबीरा॥
-                        </p>
-                    </li>
-
-                    <!-- 37 -->
-                    <li>
-                        <p>
-                            जय जय जय हनुमान गोसाईं।<br>
-                            कृपा करहु गुरुदेव की नाईं॥
-                        </p>
-                    </li>
-
-                    <!-- 38 -->
-                    <li>
-                        <p>
-                            जो सत बार पाठ कर कोई।<br>
-                            छूटहि बंदि महा सुख होई॥
-                        </p>
-                    </li>
-
-                    <!-- 39 -->
-                    <li>
-                        <p>
-                            जो यह पढ़ै हनुमान चालीसा।<br>
-                            होय सिद्धि साखी गौरीसा॥
-                        </p>
-                    </li>
-
-                    <!-- 40 -->
-                    <li>
-                        <p>
-                            तुलसीदास सदा हरि चेरा।<br>
-                            कीजै नाथ हृदय मँह डेरा॥
-                        </p>
-                    </li>
-
-                </ol>
-
-                <h3>॥ दोहा ॥</h3>
-
-                <p>
-                    पवन तनय संकट हरन<br>
-                    मंगल मूरति रूप।<br>
-                    राम लखन सीता सहित<br>
-                    हृदय बसहु सुर भूप॥
-                </p>
-
-                <p class="closing" lang="hi">
-                    ॥ जय श्री राम ॥ जय हनुमान ॥
-                </p>
-
-            </div>
-
             <button id="top" type="button">
                 Return to beginning
             </button>
@@ -1224,10 +830,9 @@
                 </p>
 
                 <p>
-                    Select English or हिन्दी using the language
-                    controls above the sacred text.
-                    Your reading preference is remembered
-                    on your device.
+                    Read the original Devanagari text on our
+                    <a href="/hindi/" hreflang="hi">Hanuman Chalisa in Hindi</a> page.
+                    Use the language links above to switch between pages.
                 </p>
 
                 <p class="note">
