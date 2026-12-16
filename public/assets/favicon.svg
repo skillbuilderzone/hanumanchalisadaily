@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <rect width="64"
+          height="64"
+          rx="13"
+          fill="#651e15"/>
+
+    <g transform="rotate(-35 32 32)"
+       fill="#efbd65"
+       stroke="#efbd65"
+       stroke-linecap="round">
+
+        <path d="M32 29V53"
+              stroke-width="5"/>
+
+        <rect x="27" y="49"
+              width="10" height="4"
+              rx="2"/>
+
+        <ellipse cx="32" cy="19"
+                 rx="12" ry="13"/>
+
+        <path d="M32 6V3"
+              stroke-width="3"/>
+
+        <path d="M32 7C23 14 23 24 32 31
+                 M32 7C41 14 41 24 32 31
+                 M32 7V31"
+              fill="none"
+              stroke="#9b5c24"
+              stroke-width="1.6"/>
+
+        <rect x="26" y="31"
+              width="12" height="4"
+              rx="2"/>
+
+    </g>
+
+</svg>
